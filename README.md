@@ -1,8 +1,8 @@
-﻿# HopLib
+# HopLib
 
 Perpustakaan digital dengan antrean validasi dan notifikasi peminjaman buku menggunakan RabbitMQ.
 
-![Katalog HopLib dengan data contoh](Koleksi.png)
+![Katalog HopLib dengan data contoh](docs/Koleksi.png)
 
 ## Menjalankan setelah clone
 
@@ -15,7 +15,7 @@ docker compose -f Source_Code\compose.yaml up -d
 docker compose -f Source_Code\compose.yaml logs -f rabbitmq
 ```
 
-Setelah broker siap, tekan Ctrl+C untuk keluar dari log, lalu jalankan `.\Mulai.cmd`. Launcher mendeteksi broker pada port 5672 dan menjalankan web serta kedua worker. Hasil build Next.js sudah disertakan.
+Setelah broker siap, tekan Ctrl+C untuk keluar dari log, lalu jalankan `.\Start.cmd`. Launcher mendeteksi broker pada port 5672 dan menjalankan web serta kedua worker. Hasil build Next.js sudah disertakan.
 
 - [Dashboard HopLib](http://127.0.0.1:8000)
 - [RabbitMQ Management](http://127.0.0.1:15672)

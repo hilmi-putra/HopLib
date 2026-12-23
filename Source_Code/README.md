@@ -2,7 +2,7 @@
 
 ## Komputer Hilmi
 
-Di folder HopLib asli, klik dua kali **Mulai.cmd** sekali. Berkas ini memakai Python lokal dalam .venv serta Erlang dan RabbitMQ portabel. Biarkan terminal terbuka. Saat broker baru dimulai, tunggu sekitar 20–60 detik. Buka http://127.0.0.1:8000 dan pastikan dua worker menampilkan READY. Bila browser terbuka terlalu cepat, muat ulang. Untuk menghentikan, tekan Ctrl+C pada terminal web dan kedua worker. Klik dua kali StopBroker.cmd setelah antrean kosong untuk menghentikan broker portabel.
+Di folder HopLib asli, klik dua kali **Start.cmd** sekali. Berkas ini memakai Python lokal dalam .venv serta Erlang dan RabbitMQ portabel. Biarkan terminal terbuka. Saat broker baru dimulai, tunggu sekitar 20–60 detik. Buka http://127.0.0.1:8000 dan pastikan dua worker menampilkan READY. Bila browser terbuka terlalu cepat, muat ulang. Untuk menghentikan, tekan Ctrl+C pada terminal web dan kedua worker. Klik dua kali StopBroker.cmd setelah antrean kosong untuk menghentikan broker portabel.
 
 ## Komputer lain atau salinan Source_Code
 
@@ -53,4 +53,4 @@ Biarkan broker aktif dan hentikan aplikasi agar port 8000 bebas. Di Source_Code 
 
 Dashboard lokal memperlihatkan 50 pengajuan terakhir semua anggota. Gunakan data contoh. Notifikasi muncul di aplikasi. Belum ada autentikasi, pengembalian buku atau pengiriman surel. Jika konfirmasi broker gagal, periksa riwayat sebelum mengajukan lagi.
 
-Rekam tutorial praktik terpisah dari presentasi. Tutorial mencakup kasus, alasan RabbitMQ, instalasi, konfigurasi, struktur kode, producer, consumer, demonstrasi pesan, pengujian dan hasil. Presentasi mencakup identitas, masalah, manfaat, arsitektur, demo, analisis dan kesimpulan dengan penjelasan sendiri. Pastikan kasus berbeda dari teman sekelas. Lengkapi kelas, dosen dan tautan di Word, ekspor ulang PDF, perbarui dua file tautan, periksa akses dosen dan unggah folder sesuai format LMS.
+Rekam tutorial praktik terpisah dari presentasi. Tutorial mencakup kasus, alasan RabbitMQ, instalasi, konfigurasi, struktur kode, producer, consumer, demonstrasi pesan, pengujian dan hasil. Presentasi mencakup identitas, masalah, manfaat, arsitektur, demo, analisis dan kesimpulan dengan penjelasan sendiri. Pastikan kasus berbeda dari teman sekelas. Lengkapi tautan video di Word, ekspor ulang PDF, perbarui dua file tautan, periksa akses dosen dan unggah folder sesuai format LMS.

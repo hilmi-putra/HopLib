@@ -63,15 +63,17 @@ try:
     print("PASS 01 | NPM salah format -> HTTP 400")
     if os.getenv("HOP_CAPTURE"):
         from playwright.sync_api import sync_playwright
+        screens = Path('artifacts')
+        screens.mkdir(exist_ok=True)
         pw=sync_playwright().start()
         browser=pw.chromium.launch(channel="msedge")
         page=browser.new_page(viewport={"width":1200,"height":840})
         page.goto(url[:-3])
         page.wait_for_selector(".online")
-        page.screenshot(path="HopLib.png",full_page=True)
+        page.screenshot(path=screens / "HopLib.png",full_page=True)
         page.set_viewport_size({"width":390,"height":844})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        page.screenshot(path="Mobile.png",full_page=True)
+        page.screenshot(path=screens / "Mobile.png",full_page=True)
         page.fill('input[name=npm]', '260631001')
         page.get_by_role("combobox").click()
         page.get_by_role("option",name="Sistem Terdistribusi",exact=False).first.click()
@@ -81,7 +83,7 @@ try:
         first=event.value.json()
         page.set_viewport_size({"width":1200,"height":840})
         page.wait_for_selector(".Menunggu")
-        page.screenshot(path="waiting.png",full_page=True)
+        page.screenshot(path=screens / "waiting.png",full_page=True)
     else:
         first=submit(1,1)
     assert depth("validate")==1 and state()["loans"][0]["status"]=="Menunggu"
@@ -117,7 +119,7 @@ try:
     if os.getenv("HOP_CAPTURE"):
         page.reload()
         page.wait_for_selector(".Ditolak")
-        page.screenshot(path="result.png",full_page=True)
+        page.screenshot(path=screens / "result.png",full_page=True)
         page.get_by_role("button",name="Ditolak").click()
         assert page.locator("article").count()==5
         browser.close()

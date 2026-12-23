@@ -1,4 +1,4 @@
-﻿import sys, os, tempfile, threading
+import sys, os, tempfile, threading
 from werkzeug.serving import make_server
 from playwright.sync_api import sync_playwright
 from pathlib import Path
@@ -12,6 +12,8 @@ with core.database() as db:
         db.execute("INSERT INTO loans(id,npm,book,status,reason,notified) VALUES(?,?,?,'Disetujui','Buku siap dibaca',CURRENT_TIMESTAMP)",(str(i),'26063100'+str(1+i//2),book))
 server=make_server('127.0.0.1',0,app.app)
 threading.Thread(target=server.serve_forever,daemon=True).start()
+screens = Path('artifacts')
+screens.mkdir(exist_ok=True)
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel='msedge')
     p=browser.new_page(has_touch=True,viewport={'width':1200,'height':900})
@@ -19,8 +21,8 @@ with sync_playwright() as pw:
     p.wait_for_selector('.online')
     p.locator('.taken').first.hover()
     assert '001' in p.locator('.boardNote').inner_text()
-    p.screenshot(path='Katalog.png',full_page=True)
-    p.screenshot(path='Koleksi.png',clip={'x':0,'y':0,'width':1200,'height':750})
+    p.screenshot(path=screens / 'Katalog.png',full_page=True)
+    p.screenshot(path=screens / 'Koleksi.png',clip={'x':0,'y':0,'width':1200,'height':750})
     p.locator('.tabs button').nth(2).click()
     assert p.locator('.tile').count()==3
     p.locator('.tile').first.click()
@@ -39,7 +41,7 @@ with sync_playwright() as pw:
         print(p.viewport_size,side,menu)
     p.evaluate('scrollTo(0,document.body.scrollHeight)')
     verify(True)
-    p.locator('main').screenshot(path='Dropdown.png',animations='disabled')
+    p.locator('main').screenshot(path=screens / 'Dropdown.png',animations='disabled')
     c.press('Escape')
     assert not p.locator('#titles').is_visible()
     p.set_viewport_size({'width':1200,'height':360})
@@ -52,7 +54,7 @@ with sync_playwright() as pw:
         p.set_viewport_size({'width':w,'height':844})
         p.locator('.taken').first.tap()
         assert '001' in p.locator('.boardNote').inner_text()
-        if w==390:p.screenshot(path='KatalogMobile.png',full_page=True)
+        if w==390:p.screenshot(path=screens / 'KatalogMobile.png',full_page=True)
         c.evaluate("el=>el.scrollIntoView({block:'center'})")
         verify(True)
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
