@@ -1,0 +1,12 @@
+.venv/
+node_modules/
+.next/
+otp/
+rabbitmq_server-*/
+local/
+*.db*
+*.log
+*.zip
+*.dump
+__pycache__/
+260631001_*/

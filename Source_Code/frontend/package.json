@@ -1,0 +1,1 @@
+{"name":"hoplib","private":true,"scripts":{"build":"next build --webpack","dev":"next dev --webpack"},"dependencies":{"next":"16","react":"19","react-dom":"19"}}
